@@ -12,14 +12,42 @@ This repository contains work for the GR Cup Hackathon with separate branches fo
 - **`post-event-analysis`** - Post-Event Analysis category
 - **`real-time-analytics`** - Real-Time Analytics category (recommended)
 
-## Quick Start
+## Setup with UV
+
+This project uses [uv](https://github.com/astral-sh/uv) for fast Python package management.
+
+### Quick Start
 
 ```bash
-# Switch to a category branch
-git checkout real-time-analytics
+# Create virtual environment
+uv venv
 
-# Run EDA
+# Activate virtual environment
+source .venv/bin/activate  # On macOS/Linux
+# or
+.venv\Scripts\activate  # On Windows
+
+# Install dependencies
+uv pip install -r requirements.txt
+
+# Or use uv sync (if using pyproject.toml)
+uv sync
+```
+
+### Running Code
+
+```bash
+# Activate environment first
+source .venv/bin/activate
+
+# Run EDA script
 python eda_exploration.py
+
+# Start Jupyter
+jupyter notebook
+
+# Or with uv run
+uv run jupyter notebook
 ```
 
 ## Data Structure
@@ -28,9 +56,9 @@ python eda_exploration.py
   - `Race 1/` - Race 1 data files
   - `Race 2/` - Race 2 data files
 - `docs/` - Documentation and approach notes
+- `notebooks/` - Jupyter notebooks for analysis
 - `eda_exploration.py` - Exploratory data analysis script
 
 ## Categories
 
 See `docs/hack_requirements.md` for full category descriptions.
-
